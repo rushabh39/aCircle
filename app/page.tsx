@@ -11,6 +11,11 @@ import { MyVideo as InitialVideo } from '../remotion/MyVideo';
 const defaultCode = `
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
+export const durationInFrames = 150;
+export const fps = 30;
+export const compositionWidth = 1920;
+export const compositionHeight = 1080;
+
 export const MyVideo = () => {
   const frame = useCurrentFrame();
   const translateX = frame * 5;
@@ -22,6 +27,7 @@ export const MyVideo = () => {
       alignItems: 'center',
       fontSize: 60,
       color: 'white',
+      fontFamily: 'sans-serif',
     }}>
       <div style={{ transform: \`translateX(\${translateX}px)\` }}>
         Hello World! 👋
@@ -51,10 +57,10 @@ export default function Home() {
       setVideoComponent(() => result.component!);
 
       // Update metadata if found
-      if (result.durationInFrames) setDurationInFrames(result.durationInFrames);
-      if (result.fps) setFps(result.fps);
-      if (result.compositionWidth) setWidth(result.compositionWidth);
-      if (result.compositionHeight) setHeight(result.compositionHeight);
+      if (typeof result.durationInFrames === 'number') setDurationInFrames(result.durationInFrames);
+      if (typeof result.fps === 'number') setFps(result.fps);
+      if (typeof result.compositionWidth === 'number') setWidth(result.compositionWidth);
+      if (typeof result.compositionHeight === 'number') setHeight(result.compositionHeight);
 
       setError(null);
     }
